@@ -70,6 +70,25 @@
   background: url("/card-logo.svg") left / contain no-repeat;
 }
 
+@utility v-label {
+  @apply block text-caption tracking-label uppercase;
+}
+
+@utility v-field {
+  @apply h-11.25 rounded-field border border-light-grayish-violet px-3.75 text-body outline-transparent placeholder:text-very-dark-violet/25 hover:border-transparent focus:border-transparent aria-invalid:not-focus:border-red motion-safe:transition-[border-color];
+  background:
+    linear-gradient(var(--color-white), var(--color-white)) padding-box,
+    linear-gradient(var(--color-violet), var(--color-purple)) border-box;
+}
+
+@utility v-error {
+  @apply mt-2 text-caption text-dark-red;
+}
+
+@utility v-button {
+  @apply relative isolate h-13.25 w-full rounded-field bg-very-dark-violet text-body text-white before:absolute before:inset-0 before:-z-10 before:rounded-field before:bg-linear-to-b/srgb before:from-violet before:to-purple before:opacity-0 hover:before:opacity-100 motion-safe:before:transition-opacity motion-safe:before:duration-200 motion-safe:before:ease-out;
+}
+
 @layer base {
   html {
     overflow-y: scroll;

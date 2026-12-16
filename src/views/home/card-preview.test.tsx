@@ -3,7 +3,7 @@ import { describe, expect, it } from "vite-plus/test";
 import CardPreview from "./card-preview";
 
 const face = {
-  name: "Felicia Leire",
+  holder: "Felicia Leire",
   number: "9591 6489 6389 1011",
   month: "09",
   year: "26",

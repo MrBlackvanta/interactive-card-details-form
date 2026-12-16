@@ -1,9 +1,9 @@
 import type { CardDetails } from "@/data";
 
-type CardFrontProps = Pick<CardDetails, "name" | "number" | "month" | "year">;
+type CardFrontProps = Pick<CardDetails, "holder" | "number" | "month" | "year">;
 
 export default function CardFront({
-  name,
+  holder,
   number,
   month,
   year,
@@ -16,7 +16,7 @@ export default function CardFront({
           {number}
         </p>
         <p className="mt-[calc(5.3cqw+2px)] flex justify-between gap-[4cqw] text-card-meta tracking-card uppercase">
-          <span className="truncate">{name}</span>
+          <span className="truncate">{holder}</span>
           <span className="mr-[-0.143em] shrink-0">
             {month}/{year}
           </span>

@@ -1,9 +1,17 @@
-import type { CardDetails } from "./card.types";
+import type { CardDetails, CardField } from "./card.types";
 
-export const PLACEHOLDER_NAME = "Jane Appleseed";
+export const PLACEHOLDER_HOLDER = "Jane Appleseed";
+
+export const CARD_FIELDS: readonly CardField[] = [
+  "holder",
+  "number",
+  "month",
+  "year",
+  "cvc",
+];
 
 export const EMPTY_CARD: CardDetails = {
-  name: "",
+  holder: "",
   number: "",
   month: "",
   year: "",

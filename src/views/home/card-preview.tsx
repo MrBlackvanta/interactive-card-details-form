@@ -17,7 +17,7 @@ export default function CardPreview({ face }: CardPreviewProps) {
         <div className="absolute inset-0 drop-shadow-card">
           <CardBack cvc={face.cvc} />
           <CardFront
-            name={face.name}
+            holder={face.holder}
             number={face.number}
             month={face.month}
             year={face.year}
