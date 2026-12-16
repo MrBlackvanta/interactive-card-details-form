@@ -4,32 +4,42 @@ import {
   CVC_LENGTH,
   GROUPED_NUMBER_LENGTH,
   HOLDER_MAX_LENGTH,
+  focusField,
   groupCardNumber,
   validateCard,
 } from "@/lib";
-import { useState, type ChangeEvent, type SubmitEvent } from "react";
+import { useState, type ChangeEvent, type Ref, type SubmitEvent } from "react";
 import ExpiryField from "./expiry-field";
 
 type CardFormProps = {
+  ref: Ref<HTMLFormElement>;
   details: CardDetails;
   onChange: (field: CardField, value: string) => void;
+  onComplete: () => void;
 };
 
 const NO_ERRORS: CardErrors = {};
 
-export default function CardForm({ details, onChange }: CardFormProps) {
+export default function CardForm({
+  ref,
+  details,
+  onChange,
+  onComplete,
+}: CardFormProps) {
   const [showErrors, setShowErrors] = useState(false);
   const errors = showErrors ? validateCard(details) : NO_ERRORS;
 
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
-    setShowErrors(true);
 
     const [firstInvalid] = Object.keys(validateCard(details));
-    if (!firstInvalid) return;
+    if (!firstInvalid) {
+      onComplete();
+      return;
+    }
 
-    const control = event.currentTarget.elements.namedItem(firstInvalid);
-    if (control instanceof HTMLElement) control.focus();
+    setShowErrors(true);
+    focusField(event.currentTarget, firstInvalid);
   }
 
   function handleNumberChange(event: ChangeEvent<HTMLInputElement>) {
@@ -51,9 +61,10 @@ export default function CardForm({ details, onChange }: CardFormProps) {
 
   return (
     <form
+      ref={ref}
       noValidate
       onSubmit={handleSubmit}
-      className="mx-auto mt-12 mb-11.25 grid w-[min(100%-3rem,23.8125rem)] content-start gap-5 sm:gap-6.5 lg:col-start-4 lg:m-0 lg:h-88 lg:w-auto"
+      className="grid content-start gap-5 sm:gap-6.5 lg:h-88"
     >
       <TextField
         name="holder"

@@ -136,4 +136,43 @@ describe("AddCard", () => {
     expect(cvc).not.toHaveAttribute("aria-invalid");
     expect(cvc).not.toHaveAccessibleDescription();
   });
+
+  it("thanks the user after a valid submit and moves focus to the heading", async () => {
+    const { user, holder, number, month, year, cvc, confirm } = setup();
+
+    await user.type(holder, "Felicia Leire");
+    await user.type(number, "9591648963891011");
+    await user.type(month, "09");
+    await user.type(year, "26");
+    await user.type(cvc, "123");
+    await user.click(confirm);
+
+    expect(
+      screen.getByRole("heading", { level: 2, name: "Thank you!" }),
+    ).toHaveFocus();
+    expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
+    expect(screen.getByText("Felicia Leire")).toBeInTheDocument();
+    expect(screen.getByText("9591 6489 6389 1011")).toBeInTheDocument();
+  });
+
+  it("starts a fresh card on Continue and focuses its first field", async () => {
+    const { user, holder, number, month, year, cvc, confirm } = setup();
+
+    await user.type(holder, "Felicia Leire");
+    await user.type(number, "9591648963891011");
+    await user.type(month, "09");
+    await user.type(year, "26");
+    await user.type(cvc, "123");
+    await user.click(confirm);
+    await user.click(screen.getByRole("button", { name: "Continue" }));
+
+    const freshHolder = screen.getByRole("textbox", {
+      name: "Cardholder Name",
+    });
+    expect(freshHolder).toHaveFocus();
+    expect(freshHolder).toHaveValue("");
+    expect(freshHolder).not.toHaveAttribute("aria-invalid");
+    expect(screen.getByText("Jane Appleseed")).toBeInTheDocument();
+    expect(screen.getByText("0000 0000 0000 0000")).toBeInTheDocument();
+  });
 });

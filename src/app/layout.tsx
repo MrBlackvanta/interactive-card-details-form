@@ -19,7 +19,7 @@ const shareImage = {
   url: "/opengraph-image.jpg",
   width: 1200,
   height: 630,
-  alt: "A violet Orbit card above its grey reverse, beside the line Add a payment card.",
+  alt: "The Orbit form filled in for Felicia Leire under a violet card showing the same details, beside the line Add a payment card.",
 };
 
 export const metadata: Metadata = {

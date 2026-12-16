@@ -70,15 +70,50 @@
   background: url("/card-logo.svg") left / contain no-repeat;
 }
 
+@utility v-icon-complete {
+  background: url("/icon-complete.svg") center / contain no-repeat;
+}
+
 @utility v-label {
   @apply block text-caption tracking-label uppercase;
 }
 
+@property --field-ring-start {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --field-ring-end {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+
 @utility v-field {
-  @apply h-11.25 rounded-field border border-light-grayish-violet px-3.75 text-body outline-transparent placeholder:text-very-dark-violet/25 hover:border-transparent focus:border-transparent aria-invalid:not-focus:border-red motion-safe:transition-[border-color];
+  @apply h-11.25 rounded-field border border-transparent px-3.75 text-body outline-transparent placeholder:text-very-dark-violet/25 motion-safe:transition-[--field-ring-start,--field-ring-end];
+  --field-ring-start: var(--color-light-grayish-violet);
+  --field-ring-end: var(--color-light-grayish-violet);
   background:
     linear-gradient(var(--color-white), var(--color-white)) padding-box,
-    linear-gradient(var(--color-violet), var(--color-purple)) border-box;
+    linear-gradient(var(--field-ring-start), var(--field-ring-end)) border-box;
+
+  &[aria-invalid="true"] {
+    --field-ring-start: var(--color-red);
+    --field-ring-end: var(--color-red);
+  }
+
+  &:focus {
+    --field-ring-start: var(--color-violet);
+    --field-ring-end: var(--color-purple);
+  }
+
+  @media (hover: hover) {
+    &:hover:not([aria-invalid="true"]) {
+      --field-ring-start: var(--color-violet);
+      --field-ring-end: var(--color-purple);
+    }
+  }
 }
 
 @utility v-error {
