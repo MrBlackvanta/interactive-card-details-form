@@ -121,7 +121,7 @@
 }
 
 @utility v-button {
-  @apply relative isolate h-13.25 w-full rounded-field bg-very-dark-violet text-body text-white before:absolute before:inset-0 before:-z-10 before:rounded-field before:bg-linear-to-b/srgb before:from-violet before:to-purple before:opacity-0 hover:before:opacity-100 motion-safe:before:transition-opacity motion-safe:before:duration-200 motion-safe:before:ease-out;
+  @apply relative isolate flex h-13.25 w-full items-center justify-center rounded-field bg-very-dark-violet text-body text-white before:absolute before:inset-0 before:-z-10 before:rounded-field before:bg-linear-to-b/srgb before:from-violet before:to-purple before:opacity-0 hover:before:opacity-100 motion-safe:before:transition-opacity motion-safe:before:duration-200 motion-safe:before:ease-out;
 }
 
 @layer base {

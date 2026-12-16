@@ -6,7 +6,7 @@ import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import CardComplete from "./card-complete";
 import CardForm from "./card-form";
-import CardPreview from "./card-preview";
+import CardLayout from "./card-layout";
 
 export default function AddCard() {
   const [details, setDetails] = useState(EMPTY_CARD);
@@ -32,20 +32,17 @@ export default function AddCard() {
   }
 
   return (
-    <div className="relative mx-auto max-w-360 lg:grid lg:min-h-dvh lg:grid-cols-[11.39%_37.57%_8.82%_23.8125rem] lg:items-center">
-      <CardPreview face={cardFace(details)} />
-      <div className="mx-auto mt-12 mb-11.25 w-[min(100%-3rem,23.8125rem)] lg:col-start-4 lg:m-0 lg:w-auto">
-        {isComplete ? (
-          <CardComplete headingRef={headingRef} onContinue={startOver} />
-        ) : (
-          <CardForm
-            ref={formRef}
-            details={details}
-            onChange={updateDetail}
-            onComplete={complete}
-          />
-        )}
-      </div>
-    </div>
+    <CardLayout face={cardFace(details)}>
+      {isComplete ? (
+        <CardComplete headingRef={headingRef} onContinue={startOver} />
+      ) : (
+        <CardForm
+          ref={formRef}
+          details={details}
+          onChange={updateDetail}
+          onComplete={complete}
+        />
+      )}
+    </CardLayout>
   );
 }
