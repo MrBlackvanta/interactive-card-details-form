@@ -25,11 +25,11 @@
   --text-display: 1.75rem;
   --text-display--line-height: 2.25rem;
 
-  --text-card: 0.875rem;
-  --text-card--line-height: 1.125rem;
+  --text-card-number: 6.26cqw;
+  --text-card-number--line-height: 1.28;
 
-  --text-card-sm: 0.5625rem;
-  --text-card-sm--line-height: 0.6875rem;
+  --text-card-meta: 3.13cqw;
+  --text-card-meta--line-height: 1.28;
 
   --tracking-*: initial;
   --tracking-display: 0.122em;
@@ -37,9 +37,7 @@
   --tracking-label: 0.167em;
 
   --radius-*: initial;
-  --radius-card-sm: 0.375rem;
   --radius-field: 0.5rem;
-  --radius-card: 0.625rem;
 
   --shadow-*: initial;
   --drop-shadow-*: initial;
@@ -48,6 +46,28 @@
 
 @theme inline {
   --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+}
+
+@utility v-bg-main-mobile {
+  background: var(--color-very-dark-violet) url("../assets/bg-main-mobile.webp")
+    center / cover;
+}
+
+@utility v-bg-main-desktop {
+  background: var(--color-very-dark-violet)
+    url("../assets/bg-main-desktop.webp") center / cover;
+}
+
+@utility v-bg-card-front {
+  background: url("../assets/bg-card-front.webp") center / cover;
+}
+
+@utility v-bg-card-back {
+  background: url("../assets/bg-card-back.webp") center / cover;
+}
+
+@utility v-card-logo {
+  background: url("/card-logo.svg") left / contain no-repeat;
 }
 
 @layer base {
