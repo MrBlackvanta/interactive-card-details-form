@@ -7,9 +7,43 @@
 @theme {
   --color-*: initial;
   --color-white: #ffffff;
+  --color-light-grayish-violet: #dfdee0;
+  --color-dark-grayish-violet: #7f7287;
   --color-very-dark-violet: #21092f;
+  --color-violet: #6348fe;
+  --color-purple: #610595;
+  --color-red: #ff5050;
+  --color-dark-red: #e42934;
+
+  --text-*: initial;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 0.9375rem;
+
+  --text-body: 1.125rem;
+  --text-body--line-height: 1.4375rem;
+
+  --text-display: 1.75rem;
+  --text-display--line-height: 2.25rem;
+
+  --text-card: 0.875rem;
+  --text-card--line-height: 1.125rem;
+
+  --text-card-sm: 0.5625rem;
+  --text-card-sm--line-height: 0.6875rem;
+
+  --tracking-*: initial;
+  --tracking-display: 0.122em;
+  --tracking-card: 0.143em;
+  --tracking-label: 0.167em;
+
+  --radius-*: initial;
+  --radius-card-sm: 0.375rem;
+  --radius-field: 0.5rem;
+  --radius-card: 0.625rem;
 
   --shadow-*: initial;
+  --drop-shadow-*: initial;
+  --drop-shadow-card: 0 39px 60px rgb(0 0 0 / 0.14);
 }
 
 @theme inline {
